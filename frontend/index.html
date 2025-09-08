@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Interview Ace - Propel Your Career</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+</head>
+<body>
+
+  <header class="app-header">
+    <a href="#" class="app-logo"><span class="icon">💡</span> AI Interview Ace</a>
+    <nav class="nav-actions"><button id="authBtn" onclick="handleAuthAction()">Sign In</button></nav>
+  </header>
+
+  <main id="appContainer">
+    <section id="loginPage" class="page-container">
+      <h2 class="page-title">Sign In to Your Account</h2>
+      <form onsubmit="event.preventDefault(); login();">
+        <div class="form-group"><label for="userId">User ID</label><input type="text" id="userId" placeholder="Enter your user ID" required /></div>
+        <div class="form-group"><label for="password">Password</label><input type="password" id="password" placeholder="Enter your password" required /></div>
+        <div id="loginNotification" class="notification-container"></div>
+        <button type="submit" id="loginBtn" class="btn btn-primary"><span class="btn-text">Sign In</span><span class="spinner"></span></button>
+      </form>
+      <p class="login-demo-text">Demo: fiego / 12345</p>
+    </section>
+
+    <section id="detailsPage" class="page-container" hidden>
+      <h2 class="page-title">Your Interview Profile</h2>
+       <form onsubmit="event.preventDefault(); submitDetails();">
+        <div class="form-group"><label for="name">Full Name</label><input type="text" id="name" placeholder="e.g., Alex Chen" required/></div>
+        <div class="form-group"><label for="age">Age</label><input type="number" id="age" placeholder="18-100" min="18" max="100" required/></div>
+        <div class="form-group"><label for="company">Company</label><select id="company"><option value="Google">Google</option></select></div>
+        <div class="form-group"><label for="interviewType">Interview Focus</label><select id="interviewType"><option value="HR">HR & Cultural</option><option value="Technical">Technical</option><option value="Behavioral">Behavioral</option></select></div>
+        <div class="form-group"><label for="email">Email</label><input type="email" id="email" placeholder="your.email@example.com" required/></div>
+        <div id="detailsNotification" class="notification-container"></div>
+        <button type="submit" id="startInterviewBtn" class="btn btn-primary"><span class="btn-text">🚀 Start Interview</span><span class="spinner"></span></button>
+      </form>
+    </section>
+
+    <section id="loaderPage" class="page-container" hidden>
+      <h2 class="page-title">Preparing Your Session...</h2>
+      <p id="loaderText">Initializing AI co-pilot...</p>
+      <p style="font-size:0.9rem; color: var(--text-secondary);">Please allow camera access if prompted.</p>
+    </section>
+
+    <section id="interviewPage" class="page-container" hidden>
+      <h2 class="page-title" id="interviewProgressTitle">Interview In Progress</h2>
+      
+      <div id="video-display-area">
+        <div id="videoContainer"><video id="video" autoplay muted playsinline></video></div>
+      </div>
+
+      <div id="progressBarContainer"><div id="progressBar"></div></div>
+      <p id="progressText">Question 0 of 0</p>
+      
+      <div id="question-area">
+        <div id="robotIconContainer">
+            <svg viewBox="0 0 24 24"><path d="M12,2A10,10,0,0,0,2,12A10,10,0,0,0,12,22A10,10,0,0,0,22,12A10,10,0,0,0,12,2M8.5,8A1.5,1.5,0,1,1,7,9.5A1.5,1.5,0,0,1,8.5,8M15.5,8A1.5,1.5,0,1,1,14,9.5A1.5,1.5,0,0,1,15.5,8M12,17.5C9.67,17.5 7.61,16.45 6.33,15C7.79,13.81 9.79,13 12,13C14.21,13 16.21,13.81 17.67,15C16.39,16.45 14.33,17.5 12,17.5Z" /></svg>
+        </div>
+        <p id="question">The AI is formulating the first question...</p>
+      </div>
+
+      <div id="warningMessageContainer" class="notification-container"></div>
+      <p id="transcript">Your responses will appear here.</p>
+
+      <button id="answerBtn" class="btn btn-primary" onclick="listenToAnswer()" hidden><span class="btn-text">🎙️ Answer Now</span><span class="spinner"></span></button>
+      <button id="nextQuestionBtn" class="btn btn-secondary" onclick="nextQuestionManual()" hidden><span class="btn-text">Skip Question ➡️</span><span class="spinner"></span></button>
+      <button id="exportBtn" class="btn btn-warning mt-3" onclick="exportAnswers()" hidden><span class="btn-text">📁 Export Report & Exit</span><span class="spinner"></span></button>
+    </section>
+  </main>
+
+<script src="script.js"></script>
+</body>
+</html>
